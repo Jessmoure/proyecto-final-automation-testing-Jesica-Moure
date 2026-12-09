@@ -1,48 +1,23 @@
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-import pytest
+from pages.login_page import LoginPage
+from pages.inventory_page import InventoryPage
+import time
 
-def test_inventory():
-    driver = webdriver.Chrome()
-   
-    try:
-        driver.get("https://www.saucedemo.com/")
-   
-        usuario = driver.find_element(By.ID, "user-name")
-        password = driver.find_element(By.ID, "password" )
-        button_login = driver.find_element(By.ID, "login-button" )
-   
-        usuario.send_keys("standard_user")
-        password.send_keys("secret_sauce")
-   
-        button_login.click()
+def test_inventory(driver):
+    login_page = LoginPage(driver)
+    inventory_page = InventoryPage(driver)
 
-        logo = driver.find_element(By.CLASS_NAME, "app_logo")
-        
-        assert logo.text == "Swag Labs"
+    driver.get("https://www.saucedemo.com/")
 
-        productos = driver.find_elements(By.CLASS_NAME, "inventory_item")
-        assert len(productos) > 0
+    login_page.login("standard_user","secret_sauce")
+    time.sleep(2) 
+    productos = inventory_page.obtener_productos()
 
-        primer_producto = productos[0]
+    assert len(productos) > 0
 
-        nombre_producto = primer_producto.find_element(By.CLASS_NAME, "inventory_item_name").text
-        precio_producto = primer_producto.find_element(By.CLASS_NAME, "inventory_item_price").text
+    assert inventory_page.obtener_nombre_primer_producto() == "Sauce Labs Backpack"
+    assert inventory_page.obtener_precio_primer_producto() == "$29.99"
 
-        assert nombre_producto == "Sauce Labs Backpack"
-        assert precio_producto == "$29.99"
+    assert inventory_page.menu_visible()
+    assert inventory_page.filtro_visible()
 
-        menu = driver.find_element(By.ID, "react-burger-menu-btn")
-           
-        assert menu.is_displayed()
-
-        filtro = driver.find_element(By.CLASS_NAME, "product_sort_container")
-
-        assert filtro.is_displayed()
-
-
-
-    finally:
-        driver.quit()
-         
-   
+    

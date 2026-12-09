@@ -1,43 +1,46 @@
+from pages.login_page import LoginPage
 import pytest
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+from utils.reader import read_users_csv 
+from utils.logger import logger
+
+@pytest.mark.parametrize(
+        "data",read_users_csv()
+)
 
 
-def test_login_exitoso():
-    driver = webdriver.Chrome()
 
-    driver.implicity_wait(10)
+#@pytest.mark.parametrize(
+#        "usuario, password",
+#        [
+#            ("standard_user","secret_sauce"),
+#            ("Jesica","Moure"),
+#            ("admin","1234")
+#
+#       ])
 
-    wait = WebDriverWait(driver, 10)
 
+def test_login(driver,data):
     try:
+
+        logger.info(f"Iniciando prueba de usuario: {data['usuario']} y password: {data['password']}")
+    
+        login_page = LoginPage(driver)
+
         driver.get("https://www.saucedemo.com/")
+        logger.info(f"Pagina abierta correctamente")
 
-        usuario = wait.until(EC.presence_of_element_located((By.ID, "user-name"))) 
-        #driver.find_element(By.ID, "user-name")
-        password = wait.until(EC.presence_of_element_located((By.ID, "password"))) 
-        #driver.find_element(By.ID, "password" )
-        button_login = wait.until(EC.element_to_be_clickable((By.ID, "login-button")))
-        
-        #driver.find_element(By.ID, "login-button" )
+        login_page.login(data["usuario"], data["password"])
+        logger.info(f"Ingreso de credenciales realizado")
 
-        usuario.send_keys("standard_user")
-        password.send_keys("secret_sauce")
-
-        button_login.click()
-
-        assert "/inventory.html" in driver.current_url
-
-        logo = driver.find_element(By.CLASS_NAME, "app_logo")
-
-        assert logo.text == "Swag Labs"
-
-        titulo = driver.find_element(By.CSS_SELECTOR, "[data-test='title']")
-
-        assert titulo.text =="Products"
-
-    finally:
-        driver.quit()
-
+        es_valido = str(data["tipo_usuario"]).strip().lower() == "true"
+        if es_valido:
+            assert "/inventory.html" in driver.current_url, "El usuario válido no pudo ingresar al inventario"
+            logger.info(f"Prueba de usuario válido exitosa")
+        else:
+            logger.info(f"Prueba de usuario inválido: {data['usuario']}")
+            assert "/inventory.html" not in driver.current_url, "El usuario inválido logró ingresar (no debería)"
+            error = login_page.obtener_mensaje_error()
+            assert "Epic sadface" in error, f"El mensaje de error no fue el esperado: {error}"
+    except Exception:
+        logger.exception(f"Error durante la prueba de login de usuario")
+        raise    
