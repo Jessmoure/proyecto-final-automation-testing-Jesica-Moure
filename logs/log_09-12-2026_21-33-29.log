@@ -1,0 +1,93 @@
+2026-12-09 21:33:30,262 - INFO - utils.logger - Iniciando prueba para obtener usuario
+2026-12-09 21:33:30,939 - INFO - utils.logger - Prueba de obtención de usuario exitosa
+2026-12-09 21:33:30,939 - INFO - utils.logger - Prueba de código de estado exitosa
+2026-12-09 21:33:30,939 - INFO - utils.logger - Prueba de tipo de contenido exitosa
+2026-12-09 21:33:30,940 - INFO - utils.logger - Datos obtenidos del usuario: {'data': {'id': 2, 'email': 'janet.weaver@reqres.in', 'first_name': 'Janet', 'last_name': 'Weaver', 'avatar': 'https://reqres.in/img/faces/2-image.jpg'}, 'support': {'url': 'https://reqres.in/go/mcp', 'text': 'Give your AI agent a real backend with no signup: persistent data and API keys in one call. Add the ReqRes MCP server.'}, '_meta': {'powered_by': 'ReqRes', 'docs_url': 'https://reqres.in/docs', 'upgrade_url': 'https://app.reqres.in/upgrade', 'example_url': 'https://reqres.in/docs#example-app', 'variant': 'v1_b', 'message': 'This is a read-only demo endpoint. Sign up to create your own collections with full CRUD and auth.', 'cta': {'label': 'Get started', 'url': 'https://app.reqres.in/upgrade'}, 'context': 'legacy_success'}}
+2026-12-09 21:33:30,941 - INFO - utils.logger - Prueba de tipo de dato exitosa
+2026-12-09 21:33:30,941 - INFO - utils.logger - Clave 'data' presente en la respuesta
+2026-12-09 21:33:30,941 - INFO - utils.logger - Prueba de tipo de dato en 'data' exitosa
+2026-12-09 21:33:30,941 - INFO - utils.logger - Claves 'id', 'email', 'first_name' y 'last_name' presentes en la respuesta
+2026-12-09 21:33:30,941 - INFO - utils.logger - Prueba de valores de 'id' y 'email' exitosa
+2026-12-09 21:33:30,941 - INFO - utils.logger - Prueba de tiempo de respuesta exitosa
+2026-12-09 21:33:30,945 - INFO - utils.logger - Iniciando prueba para crear usuario
+2026-12-09 21:33:31,510 - INFO - utils.logger - Respuesta de creación de usuario: {'email': 'jesicamoure1@gmail.com', 'first_name': 'Jesica', 'last_name': 'Moure', 'job': 'QA Engineer', 'id': '587', 'createdAt': '2026-12-10T00:33:31.920Z', 'support': {'url': 'https://reqres.in/go/playbook', 'text': 'Become a better CTO. A playbook of painful stories and practical advice from a two-time startup CTO.'}, '_meta': {'powered_by': 'ReqRes', 'docs_url': 'https://reqres.in/docs', 'upgrade_url': 'https://app.reqres.in/upgrade', 'example_url': 'https://reqres.in/docs#example-app', 'variant': 'v1_b', 'message': 'This is a read-only demo endpoint. Sign up to create your own collections with full CRUD and auth.', 'cta': {'label': 'Get started', 'url': 'https://app.reqres.in/upgrade'}, 'context': 'legacy_success', 'persisted': False, 'persistence': 'Demo endpoints echo writes without saving them. For data that persists, create a free project with POST https://reqres.in/api/projects/sandbox (no signup).'}}
+2026-12-09 21:33:31,511 - INFO - utils.logger - Datos del usuario a crear: {'email': 'jesicamoure1@gmail.com', 'first_name': 'Jesica', 'last_name': 'Moure', 'job': 'QA Engineer'}
+2026-12-09 21:33:32,087 - INFO - utils.logger - Respuesta de creación de usuario: {'email': 'jesicamoure1@gmail.com', 'first_name': 'Jesica', 'last_name': 'Moure', 'job': 'QA Engineer', 'id': '471', 'createdAt': '2026-12-10T00:33:32.492Z', 'support': {'url': 'https://reqres.in/go/mcp', 'text': 'Give your AI agent a real backend with no signup: persistent data and API keys in one call. Add the ReqRes MCP server.'}, '_meta': {'powered_by': 'ReqRes', 'docs_url': 'https://reqres.in/docs', 'upgrade_url': 'https://app.reqres.in/upgrade', 'example_url': 'https://reqres.in/docs#example-app', 'variant': 'v1_b', 'message': 'This is a read-only demo endpoint. Sign up to create your own collections with full CRUD and auth.', 'cta': {'label': 'Get started', 'url': 'https://app.reqres.in/upgrade'}, 'context': 'legacy_success', 'persisted': False, 'persistence': 'Demo endpoints echo writes without saving them. For data that persists, create a free project with POST https://reqres.in/api/projects/sandbox (no signup).'}}
+2026-12-09 21:33:32,087 - INFO - utils.logger - Prueba de creación de usuario exitosa
+2026-12-09 21:33:32,088 - INFO - utils.logger - Prueba de tipo de contenido exitosa
+2026-12-09 21:33:32,088 - ERROR - utils.logger - Error durante la prueba de creación de usuario
+Traceback (most recent call last):
+  File "C:\Users\jesic\OneDrive\Desktop\Pre entrega\tests\test_api.py", line 84, in test_crear_usuario
+    check.is_in(mail, data, dict, "Error: La respuesta no es un diccionario.")
+                ^^^^
+NameError: name 'mail' is not defined
+2026-12-09 21:33:32,238 - INFO - utils.logger - Iniciando prueba para eliminar usuario
+2026-12-09 21:33:32,806 - INFO - utils.logger - Respuesta de eliminación de usuario: 204
+2026-12-09 21:33:32,807 - INFO - utils.logger - Prueba de eliminación de usuario exitosa
+2026-12-09 21:33:32,807 - INFO - utils.logger - Verificando que el usuario ha sido eliminado con la URL: https://reqres.in/api/users/2
+2026-12-09 21:33:33,187 - INFO - utils.logger - Prueba de verificación de eliminación de usuario exitosa
+2026-12-09 21:33:33,188 - INFO - utils.logger - Prueba de contenido de respuesta vacía exitosa
+2026-12-09 21:33:33,188 - INFO - utils.logger - Prueba de encabezados de respuesta exitosa
+2026-12-09 21:33:33,188 - INFO - utils.logger - Prueba de contenido de respuesta exitosa
+2026-12-09 21:33:33,188 - INFO - utils.logger - Prueba de tiempo de respuesta exitosa
+2026-12-09 21:33:36,392 - INFO - utils.logger - Iniciando prueba de carrito
+2026-12-09 21:33:38,130 - INFO - utils.logger - Página de login abierta correctamente
+2026-12-09 21:33:38,343 - INFO - utils.logger - Ingreso de credenciales realizado
+2026-12-09 21:33:38,343 - INFO - utils.logger - Producto a agregar al carrito: Sauce Labs Backpack con precio $29.99
+2026-12-09 21:33:38,466 - INFO - utils.logger - Producto 'Sauce Labs Backpack' agregado al carrito
+2026-12-09 21:33:38,555 - INFO - utils.logger - Navegando al carrito
+2026-12-09 21:33:38,596 - INFO - utils.logger - Producto en el carrito: Sauce Labs Backpack con precio $29.99
+2026-12-09 21:33:38,596 - INFO - utils.logger - Prueba de nombre y precio del producto en el carrito exitosa
+2026-12-09 21:33:38,645 - INFO - utils.logger - Producto 'Sauce Labs Backpack' eliminado del carrito
+2026-12-09 21:33:48,660 - ERROR - utils.logger - Error durante la prueba de carrito
+Traceback (most recent call last):
+  File "C:\Users\jesic\OneDrive\Desktop\Pre entrega\tests\test_cart.py", line 42, in test_cart
+    assert inventory_page.obtener_contador_carrito() == "0"
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\jesic\OneDrive\Desktop\Pre entrega\pages\inventory_page.py", line 42, in obtener_contador_carrito
+    elemento = self.wait.until(EC.visibility_of_element_located((By.CLASS_NAME, "shopping_cart_badge")))
+  File "C:\Users\jesic\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\selenium\webdriver\support\wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff6dbc408f5]
+	(No symbol) [0x7ff6dbb3d510]
+	(No symbol) [0x7ff6db9d15bd]
+	(No symbol) [0x7ff6dc22a671]
+	(No symbol) [0x7ff6dc22a8cc]
+	(No symbol) [0x7ff6dc256917]
+	(No symbol) [0x7ff6dba05b71]
+	(No symbol) [0x7ff6db9ea87b]
+	(No symbol) [0x7ff6db9ebbc3]
+	(No symbol) [0x7ff6dc11695f]
+	(No symbol) [0x7ff6dc1364f8]
+	(No symbol) [0x7ff6dc12a930]
+	(No symbol) [0x7ff6dbd6a1ee]
+	(No symbol) [0x7ff6dbb4da93]
+	(No symbol) [0x7ff6dbb480c4]
+	(No symbol) [0x7ff6dbb4824e]
+	(No symbol) [0x7ff6dbb3008c]
+	(No symbol) [0x7ffb2388dda7]
+	(No symbol) [0x7ffb25119c6c]
+
+2026-12-09 21:33:52,330 - INFO - utils.logger - Iniciando prueba de inventario
+2026-12-09 21:33:53,353 - INFO - utils.logger - Página de login abierta correctamente
+2026-12-09 21:33:53,580 - INFO - utils.logger - Ingreso de credenciales realizado
+2026-12-09 21:33:55,591 - INFO - utils.logger - Se encontraron 6 productos en la página de inventario
+2026-12-09 21:33:55,591 - INFO - utils.logger - Prueba de productos en inventario exitosa
+2026-12-09 21:33:55,647 - INFO - utils.logger - Prueba de nombre y precio del primer producto exitosa
+2026-12-09 21:33:55,665 - INFO - utils.logger - Prueba de visibilidad del menú exitosa
+2026-12-09 21:33:55,693 - INFO - utils.logger - Prueba de visibilidad del filtro exitosa
+2026-12-09 21:33:59,338 - INFO - utils.logger - Iniciando prueba de usuario: standard_user y password: secret_sauce
+2026-12-09 21:33:59,813 - INFO - utils.logger - Pagina abierta correctamente
+2026-12-09 21:34:00,032 - INFO - utils.logger - Ingreso de credenciales realizado
+2026-12-09 21:34:00,081 - INFO - utils.logger - Prueba de usuario válido exitosa
+2026-12-09 21:34:03,717 - INFO - utils.logger - Iniciando prueba de usuario: admin y password: 1234
+2026-12-09 21:34:04,448 - INFO - utils.logger - Pagina abierta correctamente
+2026-12-09 21:34:04,675 - INFO - utils.logger - Ingreso de credenciales realizado
+2026-12-09 21:34:04,675 - INFO - utils.logger - Prueba de usuario inválido: admin
+2026-12-09 21:34:08,124 - INFO - utils.logger - Iniciando prueba de usuario: jose y password: 123
+2026-12-09 21:34:08,635 - INFO - utils.logger - Pagina abierta correctamente
+2026-12-09 21:34:08,844 - INFO - utils.logger - Ingreso de credenciales realizado
+2026-12-09 21:34:08,844 - INFO - utils.logger - Prueba de usuario inválido: jose

@@ -54,15 +54,6 @@ def test_crear_usuario(base_url, headers):
         logger.info("Iniciando prueba para crear usuario")
         url = f"{base_url}/users"
         
-        response = requests.post(url, headers=headers, json={
-            "email": "jesicamoure1@gmail.com",
-            "first_name": "Jesica",
-            "last_name": "Moure",
-            "job": "QA Engineer"
-        })
-        logger.info(f"Respuesta de creación de usuario: {response.json()}")
-        assert response.status_code == 201, f"Error: Código de estado {response.status
-
         usuario = {
             "email": "jesicamoure1@gmail.com",
             "first_name": "Jesica",
@@ -81,10 +72,10 @@ def test_crear_usuario(base_url, headers):
         logger.info("Prueba de tipo de contenido exitosa")
 
         data = response.json()
-        check.is_in(mail, data, dict, "Error: La respuesta no es un diccionario.")
-        check.is_in(first_name, data, "Error: La clave 'data' no está presente en la respuesta.")
-        check.is_in(last_name, data, "Error: La clave 'data' no está presente en la respuesta.")
-        check.is_in(id, data, "Error: La clave 'data' no está presente en la respuesta.")
+        check.is_in("mail", data, dict, "Error: La respuesta no es un diccionario.")
+        check.is_in("first_name", data, "Error: La clave 'data' no está presente en la respuesta.")
+        check.is_in("last_name", data, "Error: La clave 'data' no está presente en la respuesta.")
+        check.is_in("id", data, "Error: La clave 'data' no está presente en la respuesta.")
        # assert "email" in data, "Error: La clave 'email' no está presente en la respuesta."
         #assert "first_name" in data, "Error: La clave 'first_name' no está presente en la respuesta."
         #assert "last_name" in data, "Error: La clave 'last_name' no está presente en la respuesta." 
@@ -99,7 +90,7 @@ def test_crear_usuario(base_url, headers):
         check.equal(data["first_name"], usuario["first_name"], f"Error: El nombre del usuario no es el esperado.")
         check.equal(data["last_name"], usuario["last_name"], f"Error: El apellido del usuario no es el esperado.")
         check.equal(data["id"], usuario["id"], f"Error: El ID del usuario no es el esperado.")
-        
+
     except Exception:
         logger.exception("Error durante la prueba de creación de usuario")
         raise

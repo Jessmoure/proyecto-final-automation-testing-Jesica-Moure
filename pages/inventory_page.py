@@ -39,8 +39,11 @@ class InventoryPage:
         raise Exception(f"Producto con nombre '{nombre}' no encontrado en la página de inventario.")
 
     def obtener_contador_carrito(self):
-        elemento = self.wait.until(EC.visibility_of_element_located((By.CLASS_NAME, "shopping_cart_badge")))
-        return elemento.text
+        try:
+            elemento = self.wait.until(EC.visibility_of_element_located((By.CLASS_NAME, "shopping_cart_badge")))
+            return elemento.text
+        except:
+            return "0"
 
     def ir_a_carrito(self):
         return self.wait.until(EC.element_to_be_clickable((By.CLASS_NAME, "shopping_cart_link"))).click()
